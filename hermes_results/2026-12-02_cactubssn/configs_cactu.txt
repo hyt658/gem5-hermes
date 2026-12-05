@@ -1,0 +1,3 @@
+base_final|--no-tso --dram=ddr4_3200_1r8b
+O_popet_final|--no-tso --dram=ddr4_3200_1r8b --hermes --popet --popet-threshold=5
+P_popet_final|--no-tso --dram=ddr4_3200_1r8b --hermes --popet --popet-threshold=5 --issue-latency=18

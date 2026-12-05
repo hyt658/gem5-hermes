@@ -1,0 +1,8 @@
+perlbench|/home/ec2-user/spec2017/benchspec/CPU/600.perlbench_s/run/run_base_refspeed_mytest-m64.0000|/home/ec2-user/spec2017/benchspec/CPU/600.perlbench_s/build/build_base_mytest-m64.0000/perlbench_s|-I./lib checkspam.pl 2500 5 25 11 150 1 1 1 1|
+gcc|/home/ec2-user/spec2017/benchspec/CPU/602.gcc_s/run/run_base_refspeed_mytest-m64.0000|/home/ec2-user/spec2017/benchspec/CPU/602.gcc_s/build/build_base_mytest-m64.0000/sgcc|-nostdinc gcc-pp.c -O5 -fipa-pta -o /tmp/gcc-pp.s|
+xalancbmk|/home/ec2-user/spec2017/benchspec/CPU/623.xalancbmk_s/run/run_base_refspeed_mytest-m64.0000|/home/ec2-user/spec2017/benchspec/CPU/623.xalancbmk_s/build/build_base_mytest-m64.0000/xalancbmk_s|-v t5.xml xalanc.xsl|
+leela|/home/ec2-user/spec2017/benchspec/CPU/641.leela_s/run/run_base_refspeed_mytest-m64.0000|/home/ec2-user/spec2017/benchspec/CPU/641.leela_s/build/build_base_mytest-m64.0000/leela_s|ref.sgf|
+cactuBSSN|/home/ec2-user/spec2017/benchspec/CPU/607.cactuBSSN_s/run/run_base_refspeed_mytest-m64.0000|/home/ec2-user/spec2017/benchspec/CPU/607.cactuBSSN_s/build/build_base_mytest-m64.0000/cactuBSSN_s|spec_ref.par|
+nab|/home/ec2-user/spec2017/benchspec/CPU/644.nab_s/run/run_base_refspeed_mytest-m64.0000|/home/ec2-user/spec2017/benchspec/CPU/644.nab_s/build/build_base_mytest-m64.0000/nab_s|3j1n 20140317 220|
+fotonik3d|/home/ec2-user/spec2017/benchspec/CPU/549.fotonik3d_r/run/run_base_refrate_mytest-m64.0000|/home/ec2-user/spec2017/benchspec/CPU/549.fotonik3d_r/run/run_base_refrate_mytest-m64.0000/fotonik3d_r_base.mytest-m64||
+omnetpp|/home/ec2-user/spec2017/benchspec/CPU/520.omnetpp_r/run/run_base_refrate_mytest-m64.0000|/home/ec2-user/spec2017/benchspec/CPU/520.omnetpp_r/run/run_base_refrate_mytest-m64.0000/omnetpp_r_base.mytest-m64|-c General -r 0|
