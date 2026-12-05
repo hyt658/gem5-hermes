@@ -1,0 +1,1 @@
+cactuBSSN|/home/ec2-user/spec2017/benchspec/CPU/607.cactuBSSN_s/run/run_base_refspeed_mytest-m64.0000|/home/ec2-user/spec2017/benchspec/CPU/607.cactuBSSN_s/build/build_base_mytest-m64.0000/cactuBSSN_s|spec_ref.par|

@@ -1,7 +1,8 @@
-# Hermes results, 11/17 to 11/23
+# Hermes results, 11/17 to 12/02
 
 Each run is 1B instructions of fast-forward, 20M of warmup and 50M measured.
 Regenerate the tables below with `python hermes_results/summarize.py`.
+How to build and run every benchmark is in `BENCHMARKS.md`.
 
 | Folder | Contents |
 |---|---|
@@ -13,6 +14,8 @@ Regenerate the tables below with `python hermes_results/summarize.py`.
 | `2026-11-22_ship_threshold4` | SHiP LLC on 6 programs (pr baseline fails in gem5) and ablation at threshold +4 (see its README) |
 | `2026-11-22_mcf_diagnosis` | Why Hermes helps mcf little: benefit and cost of the head start, and where the unused Hermes reads come from (see its README) |
 | `2026-11-23_bop_bandwidth` | Second prefetcher (BOP, with a gem5 fix), DRAM bandwidth 1600/3200/6400, and DRAM read counts (see its README) |
+| `2026-11-30_mpki` | LLC MPKI of the other SPEC CPU2017 programs we built (why they are not used; see its README) |
+| `2026-12-02_cactubssn` | cactuBSSN with load and store Hermes: its misses are almost all stores (see its README) |
 
 The final setting is:
 
