@@ -1,0 +1,18 @@
+== native bwaves_s, 150 s
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:30.69
+	Maximum resident set size (kbytes): 11674372
+	Exit status: 124
+== native roms_s, stack unlimited, 150 s
+try_speed3.sh: line 19: ulimit: stack size: cannot modify limit: Operation not permitted
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.09
+	Maximum resident set size (kbytes): 2856
+	Exit status: 0
+== gem5 lbm_r with the obstacle file
+exit=1
+Exiting @ tick 6401000 because exiting with last active thread context
+MAIN_parseCommandLine:
+	size of file '100_100_130_ldc.of' is 1405541405 bytes
+	expected size is 1313130 bytes
+-rw-r--r--. 1 ec2-user ec2-user  1313130 Jul 16  2014 /home/ec2-user/spec2017/benchspec/CPU/519.lbm_r/run/run_base_refrate_mytest-m64.0000/100_100_130_ldc.of
+-rw-r--r--. 1 ec2-user ec2-user 10452260 Jul 16  2014 /home/ec2-user/spec2017/benchspec/CPU/619.lbm_s/run/run_base_refspeed_mytest-m64.0000/200_200_260_ldc.of
+ALL_DONE3

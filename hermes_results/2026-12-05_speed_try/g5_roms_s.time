@@ -1,0 +1,82 @@
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (16384 Mbytes)
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections
+src/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+src/sim/syscall_emul.cc:74: warn: ignoring syscall set_robust_list(...)
+src/sim/syscall_emul.cc:74: warn: ignoring syscall rseq(...)
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/syscall_emul.hh:1014: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.
+      Returning '/home/ec2-user/spec2017/benchspec/CPU/654.roms_s/run/run_base_refspeed_mytest-m64.0000/sroms_base.mytest-m64'
+src/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+src/sim/syscall_emul.cc:85: warn: ignoring syscall rt_sigaction(...)
+      (further warnings will be suppressed)
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/arch/x86/faults.cc:166: panic: Tried to execute unmapped address 0.
+PC: (0=>0x8).(0=>1), Instr:   CALL_NEAR_I : wrip   t7, t1
+Memory Usage: 14859520 KBytes
+Program aborted at tick 9873670250
+--- BEGIN LIBC BACKTRACE ---
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a3cc05]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a5e219]
+/lib64/libc.so.6(+0x54dd0)[0x7f2dbe654dd0]
+/lib64/libc.so.6(+0xa153c)[0x7f2dbe6a153c]
+/lib64/libc.so.6(raise+0x16)[0x7f2dbe654d26]
+/lib64/libc.so.6(abort+0xd3)[0x7f2dbe6287f3]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x7155af]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x722981]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x10cb3a7]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x10b22ce]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a4f92a]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a750c8]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a75652]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x19d7d6e]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x6e93d8]
+/lib64/libpython3.9.so.1.0(+0x1276d2)[0x7f2dbf3276d2]
+/lib64/libpython3.9.so.1.0(_PyObject_Call+0x78)[0x7f2dbf326608]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x625c)[0x7f2dbf31705c]
+/lib64/libpython3.9.so.1.0(+0x10fe3d)[0x7f2dbf30fe3d]
+/lib64/libpython3.9.so.1.0(_PyFunction_Vectorcall+0xe5)[0x7f2dbf31db05]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x512b)[0x7f2dbf315f2b]
+/lib64/libpython3.9.so.1.0(+0x10fe3d)[0x7f2dbf30fe3d]
+/lib64/libpython3.9.so.1.0(_PyFunction_Vectorcall+0xe5)[0x7f2dbf31db05]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x47e)[0x7f2dbf31127e]
+/lib64/libpython3.9.so.1.0(+0x11dd93)[0x7f2dbf31dd93]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x47e)[0x7f2dbf31127e]
+/lib64/libpython3.9.so.1.0(+0x10fe3d)[0x7f2dbf30fe3d]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalCodeWithName+0x55)[0x7f2dbf38a985]
+/lib64/libpython3.9.so.1.0(PyEval_EvalCodeEx+0x3d)[0x7f2dbf38a91d]
+/lib64/libpython3.9.so.1.0(PyEval_EvalCode+0x1f)[0x7f2dbf38a8cf]
+/lib64/libpython3.9.so.1.0(+0x190383)[0x7f2dbf390383]
+/lib64/libpython3.9.so.1.0(+0x11e070)[0x7f2dbf31e070]
+--- END LIBC BACKTRACE ---
+For more info on how to address this issue, please visit https://www.gem5.org/documentation/general_docs/common-errors/ 
+
+timeout: the monitored command dumped core
+Command terminated by signal 6
+	Command being timed: "timeout 1800 /home/ec2-user/gem5/build/X86/gem5.opt -d /home/ec2-user/gem5/m5out/speed_try/g5_roms_s /home/ec2-user/gem5/configs/hermes/se_hermes.py --mem-size=14GB --fast-forward=20000000 --warmup=100000 --max-insts=1000000 --no-tso --dram=ddr4_3200_1r8b --options= --input=ocean_benchmark3.in /home/ec2-user/spec2017/benchspec/CPU/654.roms_s/run/run_base_refspeed_mytest-m64.0000/sroms_base.mytest-m64"
+	User time (seconds): 15.81
+	System time (seconds): 0.05
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 151880
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 30794
+	Voluntary context switches: 25
+	Involuntary context switches: 27
+	Swaps: 0
+	File system inputs: 792
+	File system outputs: 296
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

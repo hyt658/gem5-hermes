@@ -1,0 +1,99 @@
+SPEC CPU(r) 2017 Benchmark Suites
+Copyright 1995-2017 Standard Performance Evaluation Corporation (SPEC)
+
+runcpu v5825
+Using 'linux-x86_64' tools
+Reading file manifests... read 32272 entries from 2 files in 0.11s (303973 files/s)
+Loading runcpu modules.................
+Locating benchmarks...found 47 benchmarks in 53 benchsets.
+Reading config file '/home/ec2-user/spec2017/config/sample-gcc-linux-x86.cfg'
+1 configuration selected:
+
+Action   Run Mode   Workload     Report Type      Benchmarks
+------   --------   --------   ----------------   -----------------------------
+setup    speed      refspeed   SPECspeed2017_fp   603.bwaves_s, 619.lbm_s,     
+                                                  654.roms_s                   
+-------------------------------------------------------------------------------
+
+Setting up environment for running 603.bwaves_s, 619.lbm_s, 654.roms_s...
+Starting runcpu for 603.bwaves_s, 619.lbm_s, 654.roms_s...
+Running "specperl /home/ec2-user/spec2017/bin/sysinfo" to gather system information.
+sysinfo: r5974 of 2018-05-19 (9bcde8f2999c33d61f64985e45859ea9)
+sysinfo: Getting system information for Linux...
+sysinfo: ...getting CPU info
+sysinfo: ...getting info from numactl
+sysinfo: ...getting memory info
+sysinfo: ...getting OS info
+sysinfo: ...getting CPU vulnerability status from the kernel
+sysinfo: ...getting disk info
+Retrieving flags file (/home/ec2-user/spec2017/config/flags/gcc.xml)...
+Benchmarks selected: 603.bwaves_s, 619.lbm_s, 654.roms_s
+Compiling Binaries
+  Building 603.bwaves_s base mytest-m64: (build_base_mytest-m64.0000) [2026-12-06 04:36:55]
+  Building 619.lbm_s base mytest-m64: (build_base_mytest-m64.0000) [2026-12-06 04:36:57]
+  Building 654.roms_s base mytest-m64: (build_base_mytest-m64.0000) [2026-12-06 04:36:59]
+
+Build successes for fpspeed: 603.bwaves_s(base), 619.lbm_s(base), 654.roms_s(base)
+Build errors for fpspeed: None
+
+Setting Up Run Directories
+  Setting up 603.bwaves_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0000
+  Setting up 619.lbm_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0000
+  Setting up 654.roms_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0000
+Writing Command Files
+  Writing control file for 603.bwaves_s refspeed (ref) base mytest-m64 threads:4
+  Writing control file for 619.lbm_s refspeed (ref) base mytest-m64 threads:4
+  Writing control file for 654.roms_s refspeed (ref) base mytest-m64 threads:4
+Setup Complete
+
+The log for this run is in /home/ec2-user/spec2017/result/CPU2017.035.log
+
+runcpu finished at 2026-12-06 04:37:09; 16 total seconds elapsed
+runcpu exit=0
+== 619.lbm_s
+total 12840
+drwxrwxr-x. 3 ec2-user ec2-user      127 Dec  6 04:37 .
+drwxrwxr-x. 3 ec2-user ec2-user       59 Oct  3  2024 ..
+-rw-r--r--. 1 ec2-user ec2-user 10452260 Jul 16  2014 200_200_260_ldc.of
+-rw-rw-r--. 1 ec2-user ec2-user     1510 Dec  6 04:37 compare.cmd
+-rw-r--r--. 1 ec2-user ec2-user       42 Nov 12  2015 lbm.in
+-rwxrwxr-x. 1 ec2-user ec2-user  2680960 Dec  6 04:36 lbm_s_base.mytest-m64
+drwxrwxr-x. 3 ec2-user ec2-user       16 Dec  6 04:37 m5out
+-rw-rw-r--. 1 ec2-user ec2-user     1432 Dec  6 04:37 speccmds.cmd
+-o lbm.out -e lbm.err ../run_base_refspeed_mytest-m64.0000/lbm_s_base.mytest-m64 2000 reference.dat 0 0 200_200_260_ldc.of > lbm.out 2>> lbm.err
+== 603.bwaves_s
+total 3056
+drwxrwxr-x. 2 ec2-user ec2-user     134 Dec  6 04:37 .
+drwxrwxr-x. 3 ec2-user ec2-user      59 Dec  6 04:37 ..
+-rw-r--r--. 1 ec2-user ec2-user     222 Oct  9  2014 bwaves_1.in
+-rw-r--r--. 1 ec2-user ec2-user     230 Oct  9  2014 bwaves_2.in
+-rw-rw-r--. 1 ec2-user ec2-user    1812 Dec  6 04:37 compare.cmd
+-rw-r--r--. 1 ec2-user ec2-user      18 Jun 10  2013 control
+-rw-rw-r--. 1 ec2-user ec2-user    1626 Dec  6 04:37 speccmds.cmd
+-rwxrwxr-x. 1 ec2-user ec2-user 3108280 Dec  6 04:36 speed_bwaves_base.mytest-m64
+-i bwaves_1.in -o bwaves_1.out -e bwaves_1.err ../run_base_refspeed_mytest-m64.0000/speed_bwaves_base.mytest-m64 bwaves_1 < bwaves_1.in > bwaves_1.out 2>> bwaves_1.err
+-i bwaves_2.in -o bwaves_2.out -e bwaves_2.err ../run_base_refspeed_mytest-m64.0000/speed_bwaves_base.mytest-m64 bwaves_2 < bwaves_2.in > bwaves_2.out 2>> bwaves_2.err
+== 654.roms_s
+total 4556
+drwxrwxr-x. 2 ec2-user ec2-user     149 Dec  6 04:37 .
+drwxrwxr-x. 3 ec2-user ec2-user      59 Dec  6 04:37 ..
+-rw-rw-r--. 1 ec2-user ec2-user    1579 Dec  6 04:37 compare.cmd
+-rw-rw-r--. 1 ec2-user ec2-user   64594 Dec  6 04:37 ocean_benchmark3.in
+-rw-r--r--. 1 ec2-user ec2-user   64594 Nov 27  2013 ocean_benchmark3.in.x
+-rw-rw-r--. 1 ec2-user ec2-user    1488 Dec  6 04:37 speccmds.cmd
+-rwxrwxr-x. 1 ec2-user ec2-user 4380408 Dec  6 04:37 sroms_base.mytest-m64
+-rw-r--r--. 1 ec2-user ec2-user  141126 Oct 20  2011 varinfo.dat
+-i ocean_benchmark3.in -o ocean_benchmark3.log -e ocean_benchmark3.err ../run_base_refspeed_mytest-m64.0000/sroms_base.mytest-m64 < ocean_benchmark3.in > ocean_benchmark3.log 2>> ocean_benchmark3.err
+== native lbm_s
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:30.11
+	Maximum resident set size (kbytes): 3301144
+	Exit status: 124
+== native bwaves_s
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Maximum resident set size (kbytes): 3348
+	Exit status: 127
+== native roms_s
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Maximum resident set size (kbytes): 3344
+	Exit status: 127
+NATIVE_DONE

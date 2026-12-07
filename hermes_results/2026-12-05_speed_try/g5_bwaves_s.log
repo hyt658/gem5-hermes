@@ -1,0 +1,13 @@
+Global frequency set at 1000000000000 ticks per second
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 23.0.0.1
+gem5 compiled Dec  3 2026 05:46:38
+gem5 started Dec  6 2026 04:41:11
+gem5 executing on ip-172-31-7-100.ec2.internal, pid 6014
+command line: /home/ec2-user/gem5/build/X86/gem5.opt -d /home/ec2-user/gem5/m5out/speed_try/g5_bwaves_s /home/ec2-user/gem5/configs/hermes/se_hermes.py --mem-size=14GB --fast-forward=20000000 --warmup=100000 --max-insts=1000000 --no-tso --dram=ddr4_3200_1r8b --options=bwaves_1 --input=bwaves_1.in /home/ec2-user/spec2017/benchspec/CPU/603.bwaves_s/run/run_base_refspeed_mytest-m64.0000/speed_bwaves_base.mytest-m64
+
+info: Standard input is not a terminal, disabling listeners.
+switching cpus
+Exiting @ tick 9523025500 because measurement done

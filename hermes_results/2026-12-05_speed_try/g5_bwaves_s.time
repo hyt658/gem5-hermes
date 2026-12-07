@@ -1,0 +1,41 @@
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (16384 Mbytes)
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections
+src/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+src/sim/syscall_emul.cc:74: warn: ignoring syscall set_robust_list(...)
+src/sim/syscall_emul.cc:74: warn: ignoring syscall rseq(...)
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/syscall_emul.hh:1014: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.
+      Returning '/home/ec2-user/spec2017/benchspec/CPU/603.bwaves_s/run/run_base_refspeed_mytest-m64.0000/speed_bwaves_base.mytest-m64'
+src/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+src/sim/syscall_emul.cc:85: warn: ignoring syscall rt_sigaction(...)
+      (further warnings will be suppressed)
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/simulate.cc:194: info: Entering event queue @ 9210398000.  Starting simulation...
+src/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+src/sim/simulate.cc:194: info: Entering event queue @ 9210398250.  Starting simulation...
+src/sim/simulate.cc:194: info: Entering event queue @ 9239586500.  Starting simulation...
+	Command being timed: "timeout 1800 /home/ec2-user/gem5/build/X86/gem5.opt -d /home/ec2-user/gem5/m5out/speed_try/g5_bwaves_s /home/ec2-user/gem5/configs/hermes/se_hermes.py --mem-size=14GB --fast-forward=20000000 --warmup=100000 --max-insts=1000000 --no-tso --dram=ddr4_3200_1r8b --options=bwaves_1 --input=bwaves_1.in /home/ec2-user/spec2017/benchspec/CPU/603.bwaves_s/run/run_base_refspeed_mytest-m64.0000/speed_bwaves_base.mytest-m64"
+	User time (seconds): 24.38
+	System time (seconds): 0.10
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:24.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 172680
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 42503
+	Voluntary context switches: 31
+	Involuntary context switches: 53
+	Swaps: 0
+	File system inputs: 168
+	File system outputs: 728
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
