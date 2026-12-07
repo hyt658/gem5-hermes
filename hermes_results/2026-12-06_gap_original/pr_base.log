@@ -1,0 +1,65 @@
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (16384 Mbytes) does not match the address range assigned (8192 Mbytes)
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 23.0.0.1
+gem5 compiled Dec  3 2026 05:46:38
+gem5 started Dec  6 2026 20:33:21
+gem5 executing on ip-172-31-7-100.ec2.internal, pid 2539
+command line: /home/ec2-user/gem5/build/X86/gem5.opt -d /home/ec2-user/gem5/m5out/gap_orig_1206/pr_base /home/ec2-user/gem5/configs/hermes/se_hermes.py --mem-size=8GB --fast-forward=1000000000 --warmup=20000000 --max-insts=50000000 '--options=-f /home/ec2-user/gap_graphs/kron20.sg -n 4 -i 20' --input= /home/ec2-user/gapbs/pr
+
+info: Standard input is not a terminal, disabling listeners.
+src/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+src/sim/syscall_emul.cc:74: warn: ignoring syscall set_robust_list(...)
+src/sim/syscall_emul.cc:74: warn: ignoring syscall rseq(...)
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/syscall_emul.hh:1014: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.
+      Returning '/home/ec2-user/gapbs/pr'
+src/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+src/sim/simulate.cc:194: info: Entering event queue @ 589439238000.  Starting simulation...
+src/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+switching cpus
+src/sim/simulate.cc:194: info: Entering event queue @ 589439238250.  Starting simulation...
+src/sim/simulate.cc:194: info: Entering event queue @ 601260683000.  Starting simulation...
+gem5.opt: src/cpu/timebuf.hh:54: void gem5::TimeBuffer<T>::valid(int) const [with T = gem5::o3::IEWStruct]: Assertion `idx >= -past && idx <= future' failed.
+Program aborted at tick 623350172500
+--- BEGIN LIBC BACKTRACE ---
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a3cc05]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a5e219]
+/lib64/libc.so.6(+0x54dd0)[0x7f7c9e854dd0]
+/lib64/libc.so.6(+0xa153c)[0x7f7c9e8a153c]
+/lib64/libc.so.6(raise+0x16)[0x7f7c9e854d26]
+/lib64/libc.so.6(abort+0xd3)[0x7f7c9e8287f3]
+/lib64/libc.so.6(+0x2871b)[0x7f7c9e82871b]
+/lib64/libc.so.6(+0x4dcc6)[0x7f7c9e84dcc6]
+/home/ec2-user/gem5/build/X86/gem5.opt[0xf530b2]
+/home/ec2-user/gem5/build/X86/gem5.opt[0xf56c21]
+/home/ec2-user/gem5/build/X86/gem5.opt[0xf57eb0]
+/home/ec2-user/gem5/build/X86/gem5.opt[0xf23b1e]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a4f92a]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a750c8]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x1a75652]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x19d7d6e]
+/home/ec2-user/gem5/build/X86/gem5.opt[0x6e93d8]
+/lib64/libpython3.9.so.1.0(+0x1276d2)[0x7f7c9f5276d2]
+/lib64/libpython3.9.so.1.0(_PyObject_Call+0x78)[0x7f7c9f526608]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x625c)[0x7f7c9f51705c]
+/lib64/libpython3.9.so.1.0(+0x10fe3d)[0x7f7c9f50fe3d]
+/lib64/libpython3.9.so.1.0(_PyFunction_Vectorcall+0xe5)[0x7f7c9f51db05]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x512b)[0x7f7c9f515f2b]
+/lib64/libpython3.9.so.1.0(+0x11dd93)[0x7f7c9f51dd93]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x47e)[0x7f7c9f51127e]
+/lib64/libpython3.9.so.1.0(+0x10fe3d)[0x7f7c9f50fe3d]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalCodeWithName+0x55)[0x7f7c9f58a985]
+/lib64/libpython3.9.so.1.0(PyEval_EvalCodeEx+0x3d)[0x7f7c9f58a91d]
+/lib64/libpython3.9.so.1.0(PyEval_EvalCode+0x1f)[0x7f7c9f58a8cf]
+/lib64/libpython3.9.so.1.0(+0x190383)[0x7f7c9f590383]
+/lib64/libpython3.9.so.1.0(+0x11e070)[0x7f7c9f51e070]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x47e)[0x7f7c9f51127e]
+--- END LIBC BACKTRACE ---
+For more info on how to address this issue, please visit https://www.gem5.org/documentation/general_docs/common-errors/ 
+
