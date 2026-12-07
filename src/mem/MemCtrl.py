@@ -86,6 +86,16 @@ class MemCtrl(QoSMemCtrl):
         0, "Drop Hermes requests when this many reads are queued"
     )
 
+    # Lines whose Hermes read finished with nobody waiting. A later read of
+    # such a line is answered without a DRAM read, as in the authors'
+    # experiments, which keep 64 sets of 16 lines (0 sets turns it off)
+    hermes_buffer_sets = Param.Unsigned(
+        0, "Sets of the buffer that keeps lines of unused Hermes reads"
+    )
+    hermes_buffer_assoc = Param.Unsigned(
+        16, "Lines per set of the buffer for unused Hermes reads"
+    )
+
     # minimum write bursts to schedule before switching back to reads
     min_writes_per_switch = Param.Unsigned(
         16, "Minimum write bursts before switching to reads"

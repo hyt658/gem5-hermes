@@ -560,6 +560,16 @@ class MemCtrl : public qos::MemCtrl
     const uint32_t minWritesPerSwitch;
     const uint32_t minReadsPerSwitch;
     const uint32_t hermesMaxReadQueue;
+    const uint32_t hermesBufferSets;
+    const uint32_t hermesBufferAssoc;
+
+    /**
+     * Lines whose Hermes read finished with nobody waiting, in sets of
+     * hermesBufferAssoc lines with the oldest first. A later read of such a
+     * line needs no DRAM read. As in the authors' experiments, a hit costs
+     * no DRAM time and a write does not clear the line.
+     */
+    std::vector<std::deque<Addr>> hermesBuffer;
 
     /**
      * Memory controller configuration initialized based on parameter
@@ -616,6 +626,7 @@ class MemCtrl : public qos::MemCtrl
         statistics::Scalar readBursts;
         statistics::Scalar writeBursts;
         statistics::Scalar servicedByWrQ;
+        statistics::Scalar servicedByHermesBuf;
         statistics::Scalar mergedWrBursts;
         statistics::Scalar neitherReadNorWriteReqs;
         // Every Hermes request ends in exactly one of the outcomes below
@@ -627,6 +638,7 @@ class MemCtrl : public qos::MemCtrl
         statistics::Scalar hermesDropThrottle;
         statistics::Scalar hermesServicedByWrQ;
         statistics::Scalar hermesCancelled;
+        statistics::Scalar hermesDropBuffered;
         // cancels received, including ones that found nothing to drop
         statistics::Scalar hermesCancelReqs;
         // A takeover saves the most when the Hermes read has already
@@ -871,6 +883,16 @@ class MemCtrl : public qos::MemCtrl
     // Let a regular read take over an in-flight Hermes read of the same burst,
     // so it needs no DRAM read of its own. Returns true if it did.
     bool mergeWithHermes(PacketPtr pkt);
+
+    // Keep the line of a Hermes read that finished with nobody waiting.
+    void insertHermesBuffer(Addr burst_addr);
+
+    // Whether the buffer of unused Hermes reads holds this line.
+    bool inHermesBuffer(Addr burst_addr) const;
+
+    // Answer a one-burst regular read from the buffer of unused Hermes reads,
+    // without a DRAM read. Returns true if it did.
+    bool readFromHermesBuffer(PacketPtr pkt);
 
     bool recvFunctionalLogic(PacketPtr pkt, MemInterface* mem_intr);
     Tick recvAtomicLogic(PacketPtr pkt, MemInterface* mem_intr);
