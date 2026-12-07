@@ -133,6 +133,12 @@ def parse_args():
         "reads are queued (0 = never)",
     )
     parser.add_argument(
+        "--hermes-buffer",
+        action="store_true",
+        help="Keep the lines of unused Hermes reads in a 1024-line buffer at "
+        "the memory controller, as in the authors' experiments",
+    )
+    parser.add_argument(
         "--no-tso",
         action="store_true",
         help="Let several stores write to the cache at once instead of one at "
@@ -312,6 +318,9 @@ def build_system(args):
     system.mem_ctrl.port = system.membus.mem_side_ports
     if args.hermes_max_rdq:
         system.mem_ctrl.hermes_max_read_queue = args.hermes_max_rdq
+    if args.hermes_buffer:
+        # 64 sets of 16 lines, the size the authors use
+        system.mem_ctrl.hermes_buffer_sets = 64
 
     if args.hermes:
         system.cpu.enable_hermes = True
