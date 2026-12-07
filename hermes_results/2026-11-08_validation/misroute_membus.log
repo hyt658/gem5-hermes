@@ -1,0 +1,53 @@
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (16384 Mbytes) does not match the address range assigned (512 Mbytes)
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 23.0.0.1
+gem5 compiled Nov  7 2026 20:46:01
+gem5 started Nov  7 2026 20:51:54
+gem5 executing on ip-172-31-7-100.ec2.internal, pid 5124
+command line: build/X86/gem5.opt -d m5out/misroute_membus configs/hermes/memctrl_test.py hermes_only --misroute membus
+
+src/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+src/mem/mem_ctrl.cc:426: panic: panic condition pkt->isHermes() occurred: Hermes request on the main port: HermesReadReq [10000:1003f]
+Memory Usage: 610040 KBytes
+Program aborted at tick 100000
+--- BEGIN LIBC BACKTRACE ---
+build/X86/gem5.opt[0x1a322d5]
+build/X86/gem5.opt[0x1a538e9]
+/lib64/libc.so.6(+0x54dd0)[0x7f0bdec54dd0]
+/lib64/libc.so.6(+0xa153c)[0x7f0bdeca153c]
+/lib64/libc.so.6(raise+0x16)[0x7f0bdec54d26]
+/lib64/libc.so.6(abort+0xd3)[0x7f0bdec287f3]
+build/X86/gem5.opt[0x71437f]
+build/X86/gem5.opt[0x14b6690]
+build/X86/gem5.opt[0x14e2375]
+build/X86/gem5.opt[0x115825c]
+build/X86/gem5.opt[0x115b64b]
+build/X86/gem5.opt[0x1a44ffa]
+build/X86/gem5.opt[0x1a6a798]
+build/X86/gem5.opt[0x1a6ad22]
+build/X86/gem5.opt[0x19cd43e]
+build/X86/gem5.opt[0x6e81a8]
+/lib64/libpython3.9.so.1.0(+0x1276d2)[0x7f0bdf9276d2]
+/lib64/libpython3.9.so.1.0(_PyObject_Call+0x78)[0x7f0bdf926608]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x625c)[0x7f0bdf91705c]
+/lib64/libpython3.9.so.1.0(+0x10fe3d)[0x7f0bdf90fe3d]
+/lib64/libpython3.9.so.1.0(_PyFunction_Vectorcall+0xe5)[0x7f0bdf91db05]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x512b)[0x7f0bdf915f2b]
+/lib64/libpython3.9.so.1.0(+0x10fe3d)[0x7f0bdf90fe3d]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalCodeWithName+0x55)[0x7f0bdf98a985]
+/lib64/libpython3.9.so.1.0(PyEval_EvalCodeEx+0x3d)[0x7f0bdf98a91d]
+/lib64/libpython3.9.so.1.0(PyEval_EvalCode+0x1f)[0x7f0bdf98a8cf]
+/lib64/libpython3.9.so.1.0(+0x190383)[0x7f0bdf990383]
+/lib64/libpython3.9.so.1.0(+0x11e070)[0x7f0bdf91e070]
+/lib64/libpython3.9.so.1.0(_PyEval_EvalFrameDefault+0x47e)[0x7f0bdf91127e]
+/lib64/libpython3.9.so.1.0(+0x11dd93)[0x7f0bdf91dd93]
+build/X86/gem5.opt[0x19b6514]
+build/X86/gem5.opt[0x6cfb14]
+--- END LIBC BACKTRACE ---
+For more info on how to address this issue, please visit https://www.gem5.org/documentation/general_docs/common-errors/ 
+
+timeout: the monitored command dumped core
