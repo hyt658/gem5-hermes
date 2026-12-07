@@ -40,6 +40,20 @@ equations for `k` and `C`:
 - Net: -0.6 ns, as measured
 - Check with Hermes-P: predicted +1.2 ns, measured +1.0 ns
 
+**Superseded on 2026-12-04.** This split assumes that the few late takeovers
+of the control save as large a share of their head start as the timely ones
+of Hermes-O. Runs with issue latencies of 200 and 400 cycles
+(`2026-12-04_mcf_late_control`) show that late takeovers save nothing, so the
+`k` and `C` above are too high. Comparing runs that differ in one thing gives:
+
+- The control has almost no takeovers but the same 199K unused reads, and is
+  7.2 ns slower than the baseline. This is the cost of the unused reads. The
+  200 and 400 cycle runs give about 0.038 ns per 1K extra reads, or 7.6 ns for
+  199K.
+- Hermes-O is 7.8 ns faster than the control, so the takeovers save about two
+  thirds of the expected 0.775 * 16.0 = 12.4 ns.
+- The extra reads matter most. They cost about as much as the takeovers save.
+
 ## Where the unused Hermes reads come from
 
 Each Hermes outcome in the 1 ms trace is matched with POPET's training record
@@ -57,8 +71,9 @@ loads and 2.1% from regular reads that came after the Hermes read finished.
 
 ## Reading these results
 
-- The head start is mostly realized. The gain is eaten by the extra DRAM reads,
-  not lost in the memory controller's queue.
+- About two thirds of the head start is realized (see the note above). Part of
+  the rest is likely lost in the memory controller's queue, but the extra DRAM
+  reads matter most.
 - Most extra reads come from POPET false positives, so the fix is a higher
   threshold. At +5, the threshold of the final setting, unused reads fall from
   199K to 66K and mcf goes from -0.7% to +1.1% (`2026-11-18_final_setting`).

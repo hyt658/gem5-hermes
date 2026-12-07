@@ -1,0 +1,8 @@
+== original setting
+run                        IPC    gain  LLC ns   DRAM rd   merged   unused  buf hit buf drop
+mcf_r_base              0.6294   +0.00    92.2    945986        0        0        0        0
+mcf_r_O                 0.6364   +1.11    86.3    989703   717851    43704        0        0
+== final setting
+run                        IPC    gain  LLC ns   DRAM rd   merged   unused  buf hit buf drop
+mcf_r_base_final        0.6176   +0.00    95.1    945933        0        0        0        0
+mcf_r_O_final           0.6224   +0.79    89.6    956199   542842    10248        0        0
