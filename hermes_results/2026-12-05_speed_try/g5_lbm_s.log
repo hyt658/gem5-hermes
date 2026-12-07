@@ -1,0 +1,12 @@
+Global frequency set at 1000000000000 ticks per second
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 23.0.0.1
+gem5 compiled Dec  3 2026 05:46:38
+gem5 started Dec  6 2026 04:41:11
+gem5 executing on ip-172-31-7-100.ec2.internal, pid 6004
+command line: /home/ec2-user/gem5/build/X86/gem5.opt -d /home/ec2-user/gem5/m5out/speed_try/g5_lbm_s /home/ec2-user/gem5/configs/hermes/se_hermes.py --mem-size=8GB --fast-forward=20000000 --warmup=100000 --max-insts=1000000 --no-tso --dram=ddr4_3200_1r8b '--options=2000 reference.dat 0 0 200_200_260_ldc.of' --input= /home/ec2-user/spec2017/benchspec/CPU/619.lbm_s/run/run_base_refspeed_mytest-m64.0000/lbm_s_base.mytest-m64
+
+info: Standard input is not a terminal, disabling listeners.
+Exiting @ tick 9926500 because exiting with last active thread context
