@@ -1,0 +1,13 @@
+lbm_O_popet exit=0 2090s
+bfs_base exit=0 2604s
+cc_O_popet exit=0 2771s
+bfs_O_popet exit=0 2961s
+cc_base exit=0 2967s
+pr_base exit=134 3379s
+pr_O_popet exit=0 3740s
+bfs_P_popet exit=0 2964s
+bfs_O_popet_st exit=0 2524s
+pr_P_popet exit=0 2986s
+cc_P_popet exit=0 2851s
+pr_O_popet_st exit=0 2712s
+cc_O_popet_st exit=0 2487s
