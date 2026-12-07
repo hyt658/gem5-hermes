@@ -91,6 +91,9 @@ MemCtrl::MemCtrl(const MemCtrlParams &p) :
     minWritesPerSwitch(p.min_writes_per_switch),
     minReadsPerSwitch(p.min_reads_per_switch),
     hermesMaxReadQueue(p.hermes_max_read_queue),
+    hermesBufferSets(p.hermes_buffer_sets),
+    hermesBufferAssoc(p.hermes_buffer_assoc),
+    hermesBuffer(p.hermes_buffer_sets),
     memSchedPolicy(p.mem_sched_policy),
     frontendLatency(p.static_frontend_latency),
     backendLatency(p.static_backend_latency),
@@ -110,6 +113,9 @@ MemCtrl::MemCtrl(const MemCtrlParams &p) :
         fatal("Write buffer low threshold %d must be smaller than the "
               "high threshold %d\n", p.write_low_thresh_perc,
               p.write_high_thresh_perc);
+    fatal_if(hermesBufferSets > 0 && hermesBufferAssoc == 0,
+             "The buffer of unused Hermes reads needs at least one line per "
+             "set\n");
     if (p.disable_sanity_check) {
         port.disableSanityCheck();
     }
@@ -492,6 +498,12 @@ MemCtrl::recvTimingReq(PacketPtr pkt)
     } else {
         assert(pkt->isRead());
         assert(size != 0);
+        // the line of an unused Hermes read answers the read without DRAM
+        if (pkt_count == 1 && readFromHermesBuffer(pkt)) {
+            stats.readReqs++;
+            stats.bytesReadSys += size;
+            return true;
+        }
         // Hermes read only handles one burst.
         // try to merge first, since a merged read reuses the Hermes entry
         // and can be accepted even when the read queue is full
@@ -546,6 +558,15 @@ MemCtrl::recvHermesReq(PacketPtr pkt)
 
     // run the QoS scheduler and assign a QoS priority value to the packet
     qosSchedule( { &readQueue, &writeQueue }, burst_size, pkt);
+
+    // an earlier unused Hermes read already left this line at the controller
+    if (inHermesBuffer(burstAlign(pkt->getAddr(), dram))) {
+        DPRINTF(HermesMem, "Buffer holds addr %#x, dropping Hermes request "
+                "[sn:%llu]\n", pkt->getAddr(), hermesSeqNum(pkt));
+        stats.hermesDropBuffered++;
+        pendingDelete.reset(pkt);
+        return;
+    }
 
     if (readQueueFull(pkt_count)) {
         DPRINTF(HermesMem, "Read queue full, dropping Hermes request to "
@@ -695,6 +716,60 @@ MemCtrl::mergeWithHermes(PacketPtr pkt)
 }
 
 void
+MemCtrl::insertHermesBuffer(Addr burst_addr)
+{
+    auto& set = hermesBuffer[(burst_addr / dram->bytesPerBurst()) %
+                             hermesBufferSets];
+
+    // a line already kept moves to the back as the newest, otherwise the
+    // oldest line of a full set makes room
+    auto it = std::find(set.begin(), set.end(), burst_addr);
+    if (it != set.end()) {
+        set.erase(it);
+    } else if (set.size() >= hermesBufferAssoc) {
+        set.pop_front();
+    }
+    set.push_back(burst_addr);
+}
+
+bool
+MemCtrl::inHermesBuffer(Addr burst_addr) const
+{
+    if (hermesBufferSets == 0) {
+        return false;
+    }
+
+    const auto& set = hermesBuffer[(burst_addr / dram->bytesPerBurst()) %
+                                   hermesBufferSets];
+    return std::find(set.begin(), set.end(), burst_addr) != set.end();
+}
+
+bool
+MemCtrl::readFromHermesBuffer(PacketPtr pkt)
+{
+    Addr burst_addr = burstAlign(pkt->getAddr(), dram);
+
+    // the write queue holds newer data, so it answers first
+    if (!inHermesBuffer(burst_addr) ||
+        isInWriteQueue.find(burst_addr) != isInWriteQueue.end()) {
+        return false;
+    }
+
+    DPRINTF(HermesMem, "Read to addr %#x served by the buffer of unused "
+            "Hermes reads\n", pkt->getAddr());
+
+    // counted like a read that the write queue answers
+    stats.readPktSize[ceilLog2(pkt->getSize())]++;
+    stats.readBursts++;
+    stats.requestorReadAccesses[pkt->requestorId()]++;
+    stats.servicedByHermesBuf++;
+
+    // as in the authors' experiments, a hit costs no DRAM time
+    accessAndRespond(pkt, frontendLatency, dram);
+    return true;
+}
+
+void
 MemCtrl::processRespondEvent(MemInterface* mem_intr,
                         MemPacketQueue& queue,
                         EventFunctionWrapper& resp_event,
@@ -731,6 +806,9 @@ MemCtrl::processRespondEvent(MemInterface* mem_intr,
                     "[sn:%llu]\n", mem_pkt->pkt->getAddr(),
                     hermesSeqNum(mem_pkt->pkt));
             stats.hermesUnused++;
+            if (hermesBufferSets > 0) {
+                insertHermesBuffer(burstAlign(mem_pkt->addr, mem_intr));
+            }
         } else {
             // a taken-over read arrived at takeoverTime, after its Hermes
             // entry was created
@@ -1435,6 +1513,9 @@ MemCtrl::CtrlStats::CtrlStats(MemCtrl &_ctrl)
              "the write queue"),
     ADD_STAT(servicedByWrQ, statistics::units::Count::get(),
              "Number of controller read bursts serviced by the write queue"),
+    ADD_STAT(servicedByHermesBuf, statistics::units::Count::get(),
+             "Number of controller read bursts served by the buffer of "
+             "unused Hermes reads"),
     ADD_STAT(mergedWrBursts, statistics::units::Count::get(),
              "Number of controller write bursts merged with an existing one"),
 
@@ -1461,6 +1542,9 @@ MemCtrl::CtrlStats::CtrlStats(MemCtrl &_ctrl)
     ADD_STAT(hermesCancelled, statistics::units::Count::get(),
              "Number of Hermes requests dropped from the read queue because "
              "their load was squashed"),
+    ADD_STAT(hermesDropBuffered, statistics::units::Count::get(),
+             "Number of Hermes requests dropped because the buffer of unused "
+             "Hermes reads held the line"),
     ADD_STAT(hermesCancelReqs, statistics::units::Count::get(),
              "Number of Hermes cancels received"),
     ADD_STAT(hermesMergedQueued, statistics::units::Count::get(),
