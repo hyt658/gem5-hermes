@@ -9,7 +9,7 @@ OUT=~/hermes_work/out/profile_r
 mkdir -p $OUT
 # name|binary|options|stdin
 BENCHES=(
-  "519.lbm_r|lbm_r|3000 reference.dat 0 0 100_100_130_ldc.of|"
+  "519.lbm_r|lbm_r|3000 reference.dat 0 0|"
   "549.fotonik3d_r|fotonik3d_r||"
   "554.roms_r|roms_r||ocean_benchmark2.in.x"
   "503.bwaves_r|bwaves_r|bwaves_1|bwaves_1.in"

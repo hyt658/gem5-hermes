@@ -1,21 +1,36 @@
-# Hermes results, 11/17 to 12/02
+# Hermes results, 11/08 to 12/06
 
-Each run is 1B instructions of fast-forward, 20M of warmup and 50M measured.
-Regenerate the tables below with `python hermes_results/summarize.py`.
-How to build and run every benchmark is in `BENCHMARKS.md`.
+Unless a folder says otherwise, each run is 1B instructions of fast-forward,
+20M of warmup and 50M measured. Every folder has a README. Regenerate the
+tables below with `python hermes_results/summarize.py`. They cover the four
+SPEC programs only. For all seven programs in both settings, see Table V of
+the final report and the READMEs of `2026-11-21_gap_spp`,
+`2026-12-05_buffer_seven` and `2026-12-06_gap_original`. How to build and run
+every benchmark is in `BENCHMARKS.md`.
 
 | Folder | Contents |
 |---|---|
+| `2026-11-08_validation` | End-to-end checks: each test program with Hermes off and on, prefetchers, CPU switching, a misrouted Hermes port |
+| `2026-11-09_first_runs` | Pointer chase, scan and mcf with the baseline, all loads, Hermes-O and Hermes-P (original setting, report Table IV) |
+| `2026-11-16_drop_squashed` | Dropping queued Hermes requests of squashed loads, and an LLC MPKI profile of five SPECrate programs |
+| `2026-11-17_spec_matrix` | lbm, bwaves and roms with baseline, all loads, Hermes-O and Hermes-P (original setting) |
 | `2026-11-17_extensions` | Store Hermes, MC cancel, DDR4-3200/6400, SPP |
 | `2026-11-18_final_setting` | Threshold sweep, no TSO limit, 1R8B DRAM, MC throttle, final setting |
-| `2026-11-20_github_verify` | Final setting rerun from the `popet` branch at ef607c3 |
-| `2026-11-21_gap_spp` | GAP held-out check, SPP on 7 programs, threshold -17 with SPP, mcf 200M (see its README) |
-| `2026-11-22_latency_ablation` | Issue latency 0 to 24 cycles and leave-one-out POPET feature ablation on 7 programs (see its README) |
-| `2026-11-22_ship_threshold4` | SHiP LLC on 6 programs (pr baseline fails in gem5) and ablation at threshold +4 (see its README) |
-| `2026-11-22_mcf_diagnosis` | Why Hermes helps mcf little: benefit and cost of the head start, and where the unused Hermes reads come from (see its README) |
-| `2026-11-23_bop_bandwidth` | Second prefetcher (BOP, with a gem5 fix), DRAM bandwidth 1600/3200/6400, and DRAM read counts (see its README) |
-| `2026-11-30_mpki` | LLC MPKI of the other SPEC CPU2017 programs we built (why they are not used; see its README) |
-| `2026-12-02_cactubssn` | cactuBSSN with load and store Hermes: its misses are almost all stores (see its README) |
+| `2026-11-20_github_verify` | Final setting rerun from the GitHub branch (then `popet`, now `hermes`) at ef607c3 |
+| `2026-11-21_gap_spp` | GAP held-out check, SPP on 7 programs, threshold -17 with SPP, mcf 200M |
+| `2026-11-22_latency_ablation` | Issue latency 0 to 24 cycles and leave-one-out POPET feature ablation on 7 programs |
+| `2026-11-22_ship_threshold4` | SHiP LLC on 6 programs (pr baseline fails in gem5) and ablation at threshold +4 |
+| `2026-11-22_mcf_diagnosis` | Takeover statistics and the trace of where mcf's unused Hermes reads come from. Its benefit/cost split is superseded by `2026-12-04_mcf_late_control` |
+| `2026-11-23_bop_bandwidth` | Second prefetcher (BOP, with a gem5 fix), DRAM bandwidth 1600/3200/6400, and DRAM read counts |
+| `2026-11-30_mpki` | LLC MPKI of the other SPEC CPU2017 programs we built (why they are not used) |
+| `2026-12-02_cactubssn` | cactuBSSN with load and store Hermes: its misses are almost all stores |
+| `2026-12-03_hermes_buffer` | Buffer of unused Hermes reads on mcf, its regression checks and the memory controller tester |
+| `2026-12-04_mcf_late_control` | mcf with issue latency 200 and 400: how the unused reads grow when Hermes requests come late |
+| `2026-12-05_buffer_seven` | Buffer of unused Hermes reads on the other six programs, and rebuilt final-setting baselines |
+| `2026-12-05_mcf_rate` | 505.mcf_r next to 605.mcf_s in both settings |
+| `2026-12-05_speed_try` | Attempts to run the SPECspeed versions of lbm, bwaves and roms |
+| `2026-12-06_gap_original` | bfs, pr and cc in the original setting (pr baseline fails in gem5) |
+| `2026-12-06_cactubssn` | 607.cactuBSSN_s after 1B instructions: LLC MPKI 1.04, so it is not used |
 
 The final setting is:
 
@@ -28,11 +43,13 @@ The 11/18 runs used the flag name `ddr4_3200_paper` for the same DRAM.
 ## Differences from the paper
 
 - The paper reports Hermes-O at +11.5% over no prefetching and +5.4% over
-  Pythia. Our +2.8% is over no prefetching, on 4 SPEC programs.
+  Pythia. Over no prefetching, our Hermes-O gains +3.8% on 7 programs
+  (+2.8% on the 4 SPEC programs and +5.2% on GAP).
 - The paper warms up for 100M and measures 500M instructions.
 - The paper's LLC uses SHiP and its core uses a perceptron branch predictor.
   We use gem5's defaults.
-- Threshold +5 was picked on the same 4 programs it is reported on.
+- Threshold +5 was picked on the 4 SPEC programs. GAP was not used to pick
+  it, so it is a held-out check.
 - `--no-tso` removes gem5's one-store-at-a-time limit to get closer to
   ChampSim. It is not a model of a real x86 core.
 
