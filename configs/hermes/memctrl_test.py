@@ -15,6 +15,7 @@ HERMES_DRAM_BYTES = CTRL + "requestorReadBytes::tester.hermes"
 REGULAR_DRAM_BYTES = CTRL + "requestorReadBytes::tester"
 READ_BURSTS = CTRL + "readBursts"
 SERVICED_BY_WRQ = CTRL + "servicedByWrQ"
+SERVICED_BY_HERMES_BUF = CTRL + "servicedByHermesBuf"
 HERMES_REQS = CTRL + "hermesReqs"
 HERMES_MERGED = CTRL + "hermesMerged"
 HERMES_UNUSED = CTRL + "hermesUnused"
@@ -23,6 +24,7 @@ HERMES_DROP_IN_FLIGHT = CTRL + "hermesDropInFlight"
 HERMES_DROP_THROTTLE = CTRL + "hermesDropThrottle"
 HERMES_WRQ = CTRL + "hermesServicedByWrQ"
 HERMES_CANCELLED = CTRL + "hermesCancelled"
+HERMES_DROP_BUFFERED = CTRL + "hermesDropBuffered"
 HERMES_OUTCOMES = [
     HERMES_MERGED,
     HERMES_UNUSED,
@@ -31,6 +33,7 @@ HERMES_OUTCOMES = [
     HERMES_DROP_THROTTLE,
     HERMES_WRQ,
     HERMES_CANCELLED,
+    HERMES_DROP_BUFFERED,
 ]
 REGULAR_SENT = "system.tester.regularSent"
 RESPONSES = "system.tester.regularResponses"
@@ -213,6 +216,58 @@ SCENARIOS = {
             REGULAR_DRAM_BYTES: 0,
             READ_BURSTS: 1,
             RESPONSES: 1,
+        },
+    },
+    # With the buffer on, a Hermes read that finished unused leaves its line
+    # at the controller. The later read of that line needs no DRAM read and
+    # is faster than a read that goes to DRAM
+    "buffer_hit": {
+        "ctrl": {"hermes_buffer_sets": 64},
+        "ops": [
+            (100 * NS, "read", Y),
+            (200 * NS, "hermes", X),
+            (5000 * NS, "read", X),
+        ],
+        "expect": {
+            HERMES_DRAM_BYTES: LINE,
+            REGULAR_DRAM_BYTES: LINE,
+            READ_BURSTS: 3,
+            SERVICED_BY_HERMES_BUF: 1,
+            RESPONSES: 2,
+            HERMES_UNUSED: 1,
+        },
+        "less": [(READ_LATENCY + "::1", READ_LATENCY + "::0")],
+    },
+    # A Hermes request to a line the buffer holds is dropped
+    "buffer_drops_hermes": {
+        "ctrl": {"hermes_buffer_sets": 64},
+        "ops": [(100 * NS, "hermes", X), (5000 * NS, "hermes", X)],
+        "expect": {
+            HERMES_DRAM_BYTES: LINE,
+            READ_BURSTS: 1,
+            RESPONSES: 0,
+            HERMES_UNUSED: 1,
+            HERMES_DROP_BUFFERED: 1,
+        },
+    },
+    # A full set drops its oldest line. With one set of two lines, the first
+    # of three unused Hermes reads is gone, so only the read of the last line
+    # is served by the buffer
+    "buffer_evicts": {
+        "ctrl": {"hermes_buffer_sets": 1, "hermes_buffer_assoc": 2},
+        "ops": [
+            (100 * NS, "hermes", X),
+            (1000 * NS, "hermes", X + LINE),
+            (2000 * NS, "hermes", X + 2 * LINE),
+            (5000 * NS, "read", X),
+            (6000 * NS, "read", X + 2 * LINE),
+        ],
+        "expect": {
+            HERMES_DRAM_BYTES: 3 * LINE,
+            REGULAR_DRAM_BYTES: LINE,
+            SERVICED_BY_HERMES_BUF: 1,
+            RESPONSES: 2,
+            HERMES_UNUSED: 3,
         },
     },
 }
