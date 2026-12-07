@@ -1,0 +1,6 @@
+lbm_base_final exit=0 1579s
+cc_base_final exit=0 1995s
+bwaves_base_final exit=0 1873s
+roms_base_final exit=0 1927s
+bfs_base_final exit=0 2633s
+pr_base_final exit=0 3053s

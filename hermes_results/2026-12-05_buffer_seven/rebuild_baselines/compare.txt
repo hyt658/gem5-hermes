@@ -1,0 +1,6 @@
+bwaves_base_final: PASS, all 1581 common statistics identical
+roms_base_final: PASS, all 1722 common statistics identical
+lbm_base_final: PASS, all 1591 common statistics identical
+bfs_base_final: PASS, all 1784 common statistics identical
+pr_base_final: PASS, all 1599 common statistics identical
+cc_base_final: PASS, all 1781 common statistics identical

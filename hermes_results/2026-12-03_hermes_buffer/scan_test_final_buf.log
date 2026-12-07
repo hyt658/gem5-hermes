@@ -1,0 +1,18 @@
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (2048 Mbytes)
+src/arch/x86/linux/se_workload.cc:76: warn: Unknown operating system; assuming Linux.
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 23.0.0.1
+gem5 compiled Dec  3 2026 05:46:38
+gem5 started Dec  3 2026 06:08:50
+gem5 executing on ip-172-31-7-100.ec2.internal, pid 6593
+command line: /home/ec2-user/gem5/build/X86/gem5.opt -d /home/ec2-user/gem5/m5out/buffer_1203/scan_test_final_buf /home/ec2-user/gem5/configs/hermes/se_hermes.py /home/ec2-user/gem5/m5out/buffer_1203/bin/scan_test --no-tso --dram=ddr4_3200_1r8b --hermes --popet --popet-threshold=5 --hermes-buffer
+
+info: Standard input is not a terminal, disabling listeners.
+src/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+Exiting @ tick 17689181250 because exiting with last active thread context

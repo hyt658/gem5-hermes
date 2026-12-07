@@ -1,0 +1,58 @@
+SPEC CPU(r) 2017 Benchmark Suites
+Copyright 1995-2017 Standard Performance Evaluation Corporation (SPEC)
+
+runcpu v5825
+Using 'linux-x86_64' tools
+Reading file manifests... read 32272 entries from 2 files in 0.11s (295487 files/s)
+Loading runcpu modules.................
+Locating benchmarks...found 47 benchmarks in 53 benchsets.
+Reading config file '/home/ec2-user/spec2017/config/sample-gcc-linux-x86.cfg'
+Can't find benchmark '/home/ec2-user/spec2017'
+WARNING: Can't parse '/home/ec2-user/spec2017' into a single benchmark name, benchset name,
+	or metric name.
+No benchmark suite selected!  Expected one or more of 'fprate', 'fpspeed', 'intrate', 'intspeed' or 'all'.
+The log for this run is in /home/ec2-user/spec2017/result/CPU2017.029.log
+The debug log for this run is in /home/ec2-user/spec2017/result/CPU2017.029.log.debug
+*
+* Temporary files were NOT deleted; keeping temporaries such as
+* /home/ec2-user/spec2017/result/CPU2017.029.log.debug
+* (These may be large!)
+*
+runcpu finished at 2026-12-05 23:42:53; 0 total seconds elapsed
+runcpu exit=1
+ls: cannot access '/home/ec2-user/spec2017/benchspec/CPU//home/ec2-user/spec2017/run/run_base_refrate_mytest-m64.0000/': No such file or directory
+Cloning into 'gapbs'...
+Note: switching to '941462c'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 941462c Apply dynamic scheduling to cc_sv hooking loop
+g++ -std=c++11 -O3 -march=x86-64 -mtune=generic -static src/bfs.cc -o bfs
+g++ -std=c++11 -O3 -march=x86-64 -mtune=generic -static src/pr.cc -o pr
+g++ -std=c++11 -O3 -march=x86-64 -mtune=generic -static src/cc.cc -o cc
+g++ -std=c++11 -O3 -march=x86-64 -mtune=generic -static src/converter.cc -o converter
+make exit=0
+Generate Time:       3.42712
+Build Time:          2.16292
+Graph has 1048576 nodes and 15699691 undirected edges for degree: 14
+converter exit=0
+total 130864
+drwxrwxr-x.  2 ec2-user ec2-user        23 Dec  5 23:43 .
+drwx------. 21 ec2-user ec2-user     16384 Dec  5 23:43 ..
+-rw-rw-r--.  1 ec2-user ec2-user 133986161 Dec  5 23:43 kron20.sg
+MISSING /home/ec2-user/spec2017/benchspec/CPU/519.lbm_r/run/run_base_refrate_mytest-m64.0000/lbm_r_base.mytest-m64
+MISSING /home/ec2-user/spec2017/benchspec/CPU/503.bwaves_r/run/run_base_refrate_mytest-m64.0000/bwaves_r_base.mytest-m64
+MISSING /home/ec2-user/spec2017/benchspec/CPU/554.roms_r/run/run_base_refrate_mytest-m64.0000/roms_r_base.mytest-m64

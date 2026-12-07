@@ -1,0 +1,135 @@
+SPEC CPU(r) 2017 Benchmark Suites
+Copyright 1995-2017 Standard Performance Evaluation Corporation (SPEC)
+
+runcpu v5825
+Using 'linux-x86_64' tools
+Reading file manifests... read 32272 entries from 2 files in 0.11s (302175 files/s)
+Loading runcpu modules.................
+Locating benchmarks...found 47 benchmarks in 53 benchsets.
+Reading config file '/home/ec2-user/spec2017/config/sample-gcc-linux-x86.cfg'
+1 configuration selected:
+
+Action   Run Mode   Workload     Report Type     Benchmarks
+------   --------   --------   ---------------   ------------------------------
+setup    rate       refrate    SPECrate2017_fp   519.lbm_r                     
+-------------------------------------------------------------------------------
+
+Setting up environment for running 519.lbm_r...
+Starting runcpu for 519.lbm_r...
+Running "specperl /home/ec2-user/spec2017/bin/sysinfo" to gather system information.
+sysinfo: r5974 of 2018-05-19 (9bcde8f2999c33d61f64985e45859ea9)
+sysinfo: Getting system information for Linux...
+sysinfo: ...getting CPU info
+sysinfo: ...getting info from numactl
+sysinfo: ...getting memory info
+sysinfo: ...getting OS info
+sysinfo: ...getting CPU vulnerability status from the kernel
+sysinfo: ...getting disk info
+Retrieving flags file (/home/ec2-user/spec2017/config/flags/gcc.xml)...
+Benchmarks selected: 519.lbm_r
+Compiling Binaries
+  Building 519.lbm_r base mytest-m64: (build_base_mytest-m64.0000) [2026-12-05 23:45:03]
+
+Build successes for fprate: 519.lbm_r(base)
+Build errors for fprate: None
+
+Setting Up Run Directories
+  Setting up 519.lbm_r refrate (ref) base mytest-m64 (1 copy): run_base_refrate_mytest-m64.0000
+Writing Command Files
+  Writing control file for 519.lbm_r refrate (ref) base mytest-m64
+Setup Complete
+
+The log for this run is in /home/ec2-user/spec2017/result/CPU2017.031.log
+
+runcpu finished at 2026-12-05 23:45:04; 3 total seconds elapsed
+runcpu 519.lbm_r exit=0
+SPEC CPU(r) 2017 Benchmark Suites
+Copyright 1995-2017 Standard Performance Evaluation Corporation (SPEC)
+
+runcpu v5825
+Using 'linux-x86_64' tools
+Reading file manifests... read 32272 entries from 2 files in 0.19s (169945 files/s)
+Loading runcpu modules.................
+Locating benchmarks...found 47 benchmarks in 53 benchsets.
+Reading config file '/home/ec2-user/spec2017/config/sample-gcc-linux-x86.cfg'
+1 configuration selected:
+
+Action   Run Mode   Workload     Report Type     Benchmarks
+------   --------   --------   ---------------   ------------------------------
+setup    rate       refrate    SPECrate2017_fp   503.bwaves_r                  
+-------------------------------------------------------------------------------
+
+Setting up environment for running 503.bwaves_r...
+Starting runcpu for 503.bwaves_r...
+Running "specperl /home/ec2-user/spec2017/bin/sysinfo" to gather system information.
+sysinfo: r5974 of 2018-05-19 (9bcde8f2999c33d61f64985e45859ea9)
+sysinfo: Getting system information for Linux...
+sysinfo: ...getting CPU info
+sysinfo: ...getting info from numactl
+sysinfo: ...getting memory info
+sysinfo: ...getting OS info
+sysinfo: ...getting CPU vulnerability status from the kernel
+sysinfo: ...getting disk info
+Retrieving flags file (/home/ec2-user/spec2017/config/flags/gcc.xml)...
+Benchmarks selected: 503.bwaves_r
+Compiling Binaries
+  Building 503.bwaves_r base mytest-m64: (build_base_mytest-m64.0000) [2026-12-05 23:47:19]
+
+Build successes for fprate: 503.bwaves_r(base)
+Build errors for fprate: None
+
+Setting Up Run Directories
+  Setting up 503.bwaves_r refrate (ref) base mytest-m64 (1 copy): run_base_refrate_mytest-m64.0000
+Writing Command Files
+  Writing control file for 503.bwaves_r refrate (ref) base mytest-m64
+Setup Complete
+
+The log for this run is in /home/ec2-user/spec2017/result/CPU2017.032.log
+
+runcpu finished at 2026-12-05 23:47:22; 5 total seconds elapsed
+runcpu 503.bwaves_r exit=0
+SPEC CPU(r) 2017 Benchmark Suites
+Copyright 1995-2017 Standard Performance Evaluation Corporation (SPEC)
+
+runcpu v5825
+Using 'linux-x86_64' tools
+Reading file manifests... read 32272 entries from 2 files in 0.19s (171535 files/s)
+Loading runcpu modules.................
+Locating benchmarks...found 47 benchmarks in 53 benchsets.
+Reading config file '/home/ec2-user/spec2017/config/sample-gcc-linux-x86.cfg'
+1 configuration selected:
+
+Action   Run Mode   Workload     Report Type     Benchmarks
+------   --------   --------   ---------------   ------------------------------
+setup    rate       refrate    SPECrate2017_fp   554.roms_r                    
+-------------------------------------------------------------------------------
+
+Setting up environment for running 554.roms_r...
+Starting runcpu for 554.roms_r...
+Running "specperl /home/ec2-user/spec2017/bin/sysinfo" to gather system information.
+sysinfo: r5974 of 2018-05-19 (9bcde8f2999c33d61f64985e45859ea9)
+sysinfo: Getting system information for Linux...
+sysinfo: ...getting CPU info
+sysinfo: ...getting info from numactl
+sysinfo: ...getting memory info
+sysinfo: ...getting OS info
+sysinfo: ...getting CPU vulnerability status from the kernel
+sysinfo: ...getting disk info
+Retrieving flags file (/home/ec2-user/spec2017/config/flags/gcc.xml)...
+Benchmarks selected: 554.roms_r
+Compiling Binaries
+  Building 554.roms_r base mytest-m64: (build_base_mytest-m64.0000) [2026-12-05 23:47:24]
+
+Build successes for fprate: 554.roms_r(base)
+Build errors for fprate: None
+
+Setting Up Run Directories
+  Setting up 554.roms_r refrate (ref) base mytest-m64 (1 copy): run_base_refrate_mytest-m64.0000
+Writing Command Files
+  Writing control file for 554.roms_r refrate (ref) base mytest-m64
+Setup Complete
+
+The log for this run is in /home/ec2-user/spec2017/result/CPU2017.033.log
+
+runcpu finished at 2026-12-05 23:47:41; 19 total seconds elapsed
+runcpu 554.roms_r exit=0

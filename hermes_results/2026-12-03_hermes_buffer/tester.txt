@@ -1,0 +1,21 @@
+hermes_only: exit 0, PASS hermes_only
+regular_only: exit 0, PASS regular_only
+hermes_and_regular: exit 0, PASS hermes_and_regular
+merge_in_read_queue: exit 0, PASS merge_in_read_queue
+merge_latency: exit 0, PASS merge_latency
+system.tester.readLatency::1 = 37000, system.tester.readLatency::0 = 57000
+two_hermes: exit 0, PASS two_hermes
+regular_then_hermes: exit 0, PASS regular_then_hermes
+hermes_finished: exit 0, PASS hermes_finished
+write_before_merge: exit 0, PASS write_before_merge
+queue_full: exit 0, PASS queue_full
+write_queue_hit: exit 0, PASS write_queue_hit
+merge_after_write: exit 0, PASS merge_after_write
+drain_with_hermes: exit 0, PASS drain_with_hermes
+drain_with_merge: exit 0, PASS drain_with_merge
+buffer_hit: exit 0, PASS buffer_hit
+system.tester.readLatency::1 = 15000, system.tester.readLatency::0 = 57000
+buffer_drops_hermes: exit 0, PASS buffer_drops_hermes
+buffer_evicts: exit 0, PASS buffer_evicts
+misroute_membus: exit 134, src/mem/mem_ctrl.cc:449: panic: panic condition pkt->isHermes() occurred: Hermes request on the main port: HermesReadReq [10000:1003f]
+misroute_cache: exit 134, src/mem/cache/base.cc:406: panic: panic condition pkt->isHermes() occurred: system.cache got a Hermes request, which must bypass the caches: HermesReadReq [10000:1003f]
