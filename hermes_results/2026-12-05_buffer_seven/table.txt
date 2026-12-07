@@ -1,0 +1,30 @@
+== lbm
+run                        IPC    gain  LLC ns   DRAM rd   merged   unused  buf hit buf drop
+lbm_base_final          0.8810   +0.00   108.5   1048734        0        0        0        0
+lbm_O_popet_final       0.9250   +5.00   109.4   1049571   260825      837        0        0
+lbm_O_popet_buf         0.9250   +4.99   109.3   1048744   260632      986      976        5
+== bwaves
+run                        IPC    gain  LLC ns   DRAM rd   merged   unused  buf hit buf drop
+bwaves_base_final       0.7768   +0.00   105.5   1133728        0        0        0        0
+bwaves_O_popet_final    0.8087   +4.10   100.8   1133743   635510       15        0        0
+bwaves_O_popet_buf      0.8086   +4.10   100.9   1133728   635432       22       22        0
+== roms
+run                        IPC    gain  LLC ns   DRAM rd   merged   unused  buf hit buf drop
+roms_base_final         1.0211   +0.00    94.1    198488        0        0        0        0
+roms_O_popet_final      1.0305   +0.92    92.5    198516    29699       28        0        0
+roms_O_popet_buf        1.0312   +0.99    92.4    198490    29699        3        1       43
+== bfs
+run                        IPC    gain  LLC ns   DRAM rd   merged   unused  buf hit buf drop
+bfs_base_final          0.4380   +0.00    62.3    787016        0        0        0        0
+bfs_O_popet_final       0.4530   +3.41    55.3    796488   502254     9790        0        0
+bfs_O_popet_buf         0.4545   +3.75    54.9    786922   500864     9498     8817      685
+== pr
+run                        IPC    gain  LLC ns   DRAM rd   merged   unused  buf hit buf drop
+pr_base_final           0.4000   +0.00    84.7   1785034        0        0        0        0
+pr_O_popet_final        0.4182   +4.56    81.6   1801497   526913    16457        0        0
+pr_O_popet_buf          0.4227   +5.66    81.2   1787234   527218    16257    14076      125
+== cc
+run                        IPC    gain  LLC ns   DRAM rd   merged   unused  buf hit buf drop
+cc_base_final           0.2120   +0.00    64.0    908807        0        0        0        0
+cc_O_popet_final        0.2284   +7.72    57.4    951467   560705    42057        0        0
+cc_O_popet_buf          0.2287   +7.89    57.2    946014   559619    39651     3042     3152

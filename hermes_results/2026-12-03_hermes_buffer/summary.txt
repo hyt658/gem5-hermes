@@ -1,0 +1,326 @@
+=== tester
+hermes_only: exit 0, PASS hermes_only
+regular_only: exit 0, PASS regular_only
+hermes_and_regular: exit 0, PASS hermes_and_regular
+merge_in_read_queue: exit 0, PASS merge_in_read_queue
+merge_latency: exit 0, PASS merge_latency
+system.tester.readLatency::1 = 37000, system.tester.readLatency::0 = 57000
+two_hermes: exit 0, PASS two_hermes
+regular_then_hermes: exit 0, PASS regular_then_hermes
+hermes_finished: exit 0, PASS hermes_finished
+write_before_merge: exit 0, PASS write_before_merge
+queue_full: exit 0, PASS queue_full
+write_queue_hit: exit 0, PASS write_queue_hit
+merge_after_write: exit 0, PASS merge_after_write
+drain_with_hermes: exit 0, PASS drain_with_hermes
+drain_with_merge: exit 0, PASS drain_with_merge
+buffer_hit: exit 0, PASS buffer_hit
+system.tester.readLatency::1 = 15000, system.tester.readLatency::0 = 57000
+buffer_drops_hermes: exit 0, PASS buffer_drops_hermes
+buffer_evicts: exit 0, PASS buffer_evicts
+misroute_membus: exit 134, src/mem/mem_ctrl.cc:449: panic: panic condition pkt->isHermes() occurred: Hermes request on the main port: HermesReadReq [10000:1003f]
+misroute_cache: exit 134, src/mem/cache/base.cc:406: panic: panic condition pkt->isHermes() occurred: system.cache got a Hermes request, which must bypass the caches: HermesReadReq [10000:1003f]
+=== exit codes
+mcf_O: exit 0
+mcf_O_buf: exit 0
+pointer_chase_buf: exit 0
+pointer_chase_final_buf: exit 0
+pointer_chase_final_off: exit 0
+pointer_chase_off: exit 0
+reg_mcf_O: exit 0
+scan_test_buf: exit 0
+scan_test_final_buf: exit 0
+scan_test_final_off: exit 0
+scan_test_off: exit 0
+squash_test_buf: exit 0
+squash_test_final_buf: exit 0
+squash_test_final_off: exit 0
+squash_test_off: exit 0
+store_test_buf: exit 0
+store_test_final_buf: exit 0
+store_test_final_off: exit 0
+store_test_off: exit 0
+=== buffer off: same statistics as before
+reg_mcf_O: PASS, all 1680 common statistics identical
+mcf_O: PASS, all 1733 common statistics identical
+mcf_O: PASS, 19 statistics identical
+=== buffer on: same program output and instruction count
+stat                                                 off              on    change
+simInsts                                     1.10102e+07     1.10102e+07     +0.0%
+system.cpu.numCycles                         1.70519e+08     1.47137e+08    -13.7%
+system.cpu.ipc                                    0.0123        0.014254    +15.9%
+system.cpu.lsq0.loadToUse::mean                  325.278         280.671    -13.7%
+system.mem_ctrl.readBursts                        524222          524331     +0.0%
+system.cpu.lsq0.issuedHermes                           0          524242          
+system.mem_ctrl.hermesReqs                             0          524240          
+system.mem_ctrl.hermesMerged                           0          524111          
+system.mem_ctrl.hermesUnused                           0               3          
+system.mem_ctrl.hermesDropFull                         0               0          
+system.mem_ctrl.hermesDropInFlight                     0              17          
+system.mem_ctrl.hermesServicedByWrQ                    0             108          
+system.cpu.popet.predictions                           0               0          
+system.cpu.popet.predictedOffchip                      0               0          
+system.cpu.popet.truePos                               0               0          
+system.cpu.popet.falsePos                              0               0          
+system.cpu.popet.falseNeg                              0               0          
+system.cpu.popet.trueNeg                               0               0          
+system.cpu.popet.accuracy                              0               0          
+system.cpu.popet.coverage                              0               0          
+
+PASS baseline run finished
+PASS Hermes run finished
+PASS same program output
+PASS same instruction count
+PASS baseline sends no Hermes requests
+PASS loads issue Hermes requests
+PASS regular reads merge with Hermes
+stat                                                 off              on    change
+simInsts                                     1.10102e+07     1.10102e+07     +0.0%
+system.cpu.numCycles                          1.6591e+08     1.41793e+08    -14.5%
+system.cpu.ipc                                  0.012641        0.014791    +17.0%
+system.cpu.lsq0.loadToUse::mean                  316.449         270.451    -14.5%
+system.mem_ctrl.readBursts                        524288          524387     +0.0%
+system.cpu.lsq0.issuedHermes                           0          524281          
+system.mem_ctrl.hermesReqs                             0          524281          
+system.mem_ctrl.hermesMerged                           0          524181          
+system.mem_ctrl.hermesUnused                           0               0          
+system.mem_ctrl.hermesDropFull                         0               0          
+system.mem_ctrl.hermesDropInFlight                     0               0          
+system.mem_ctrl.hermesServicedByWrQ                    0             100          
+system.cpu.popet.predictions                           0          524306          
+system.cpu.popet.predictedOffchip                      0          524281          
+system.cpu.popet.truePos                               0          524280          
+system.cpu.popet.falsePos                              0               0          
+system.cpu.popet.falseNeg                              0               9          
+system.cpu.popet.trueNeg                               0              15          
+system.cpu.popet.accuracy                              0               1          
+system.cpu.popet.coverage                              0        0.999983          
+
+PASS baseline run finished
+PASS Hermes run finished
+PASS same program output
+PASS same instruction count
+PASS baseline sends no Hermes requests
+PASS loads issue Hermes requests
+PASS regular reads merge with Hermes
+stat                                                 off              on    change
+simInsts                                     2.50351e+07     2.50351e+07     +0.0%
+system.cpu.numCycles                         7.03349e+07     6.29403e+07    -10.5%
+system.cpu.ipc                                  0.136043        0.152026    +11.7%
+system.cpu.lsq0.loadToUse::mean                  145.221         127.621    -12.1%
+system.mem_ctrl.readBursts                        346076          492695    +42.4%
+system.cpu.lsq0.issuedHermes                           0          656300          
+system.mem_ctrl.hermesReqs                             0          656295          
+system.mem_ctrl.hermesMerged                           0          292528          
+system.mem_ctrl.hermesUnused                           0          146522          
+system.mem_ctrl.hermesDropFull                         0               0          
+system.mem_ctrl.hermesDropInFlight                     0            5328          
+system.mem_ctrl.hermesServicedByWrQ                    0              99          
+system.cpu.popet.predictions                           0               0          
+system.cpu.popet.predictedOffchip                      0               0          
+system.cpu.popet.truePos                               0               0          
+system.cpu.popet.falsePos                              0               0          
+system.cpu.popet.falseNeg                              0               0          
+system.cpu.popet.trueNeg                               0               0          
+system.cpu.popet.accuracy                              0               0          
+system.cpu.popet.coverage                              0               0          
+
+PASS baseline run finished
+PASS Hermes run finished
+PASS same program output
+PASS same instruction count
+PASS baseline sends no Hermes requests
+PASS loads issue Hermes requests
+PASS regular reads merge with Hermes
+stat                                                 off              on    change
+simInsts                                     2.50351e+07     2.50351e+07     +0.0%
+system.cpu.numCycles                         7.10162e+07     6.48926e+07     -8.6%
+system.cpu.ipc                                  0.134738        0.147452     +9.4%
+system.cpu.lsq0.loadToUse::mean                  146.135         130.735    -10.5%
+system.mem_ctrl.readBursts                        346080          406102    +17.3%
+system.cpu.lsq0.issuedHermes                           0          326982          
+system.mem_ctrl.hermesReqs                             0          326982          
+system.mem_ctrl.hermesMerged                           0          265914          
+system.mem_ctrl.hermesUnused                           0           59950          
+system.mem_ctrl.hermesDropFull                         0               0          
+system.mem_ctrl.hermesDropInFlight                     0               1          
+system.mem_ctrl.hermesServicedByWrQ                    0              74          
+system.cpu.popet.predictions                           0          656309          
+system.cpu.popet.predictedOffchip                      0          326982          
+system.cpu.popet.truePos                               0          212561          
+system.cpu.popet.falsePos                              0           48708          
+system.cpu.popet.falseNeg                              0           13564          
+system.cpu.popet.trueNeg                               0          249487          
+system.cpu.popet.accuracy                              0        0.813571          
+system.cpu.popet.coverage                              0        0.940015          
+
+PASS baseline run finished
+PASS Hermes run finished
+PASS same program output
+PASS same instruction count
+PASS baseline sends no Hermes requests
+PASS loads issue Hermes requests
+PASS regular reads merge with Hermes
+stat                                                 off              on    change
+simInsts                                     1.80452e+07     1.80452e+07     +0.0%
+system.cpu.numCycles                         7.55694e+07      7.1026e+07     -6.0%
+system.cpu.ipc                                  0.186756        0.198703     +6.4%
+system.cpu.lsq0.loadToUse::mean                  110.905         102.204     -7.8%
+system.mem_ctrl.readBursts                        159454          383501   +140.5%
+system.cpu.lsq0.issuedHermes                           0          522323          
+system.mem_ctrl.hermesReqs                             0          522317          
+system.mem_ctrl.hermesMerged                           0          159394          
+system.mem_ctrl.hermesUnused                           0          223990          
+system.mem_ctrl.hermesDropFull                         0               0          
+system.mem_ctrl.hermesDropInFlight                     0          131107          
+system.mem_ctrl.hermesServicedByWrQ                    0              56          
+system.cpu.popet.predictions                           0               0          
+system.cpu.popet.predictedOffchip                      0               0          
+system.cpu.popet.truePos                               0               0          
+system.cpu.popet.falsePos                              0               0          
+system.cpu.popet.falseNeg                              0               0          
+system.cpu.popet.trueNeg                               0               0          
+system.cpu.popet.accuracy                              0               0          
+system.cpu.popet.coverage                              0               0          
+
+PASS baseline run finished
+PASS Hermes run finished
+PASS same program output
+PASS same instruction count
+PASS baseline sends no Hermes requests
+PASS loads issue Hermes requests
+PASS regular reads merge with Hermes
+stat                                                 off              on    change
+simInsts                                     1.80452e+07     1.80452e+07     +0.0%
+system.cpu.numCycles                         7.47143e+07     6.89794e+07     -7.7%
+system.cpu.ipc                                  0.188894        0.204598     +8.3%
+system.cpu.lsq0.loadToUse::mean                  109.274         98.2929    -10.0%
+system.mem_ctrl.readBursts                        159454          178177    +11.7%
+system.cpu.lsq0.issuedHermes                           0          162274          
+system.mem_ctrl.hermesReqs                             0          162274          
+system.mem_ctrl.hermesMerged                           0          143278          
+system.mem_ctrl.hermesUnused                           0           18702          
+system.mem_ctrl.hermesDropFull                         0               0          
+system.mem_ctrl.hermesDropInFlight                     0               1          
+system.mem_ctrl.hermesServicedByWrQ                    0              20          
+system.cpu.popet.predictions                           0          522317          
+system.cpu.popet.predictedOffchip                      0          162274          
+system.cpu.popet.truePos                               0          143304          
+system.cpu.popet.falsePos                              0           18969          
+system.cpu.popet.falseNeg                              0           16144          
+system.cpu.popet.trueNeg                               0          343855          
+system.cpu.popet.accuracy                              0        0.883104          
+system.cpu.popet.coverage                              0        0.898751          
+
+PASS baseline run finished
+PASS Hermes run finished
+PASS same program output
+PASS same instruction count
+PASS baseline sends no Hermes requests
+PASS loads issue Hermes requests
+PASS regular reads merge with Hermes
+stat                                                 off              on    change
+simInsts                                     3.06712e+07     3.06712e+07     +0.0%
+system.cpu.numCycles                         7.42054e+07     6.44983e+07    -13.1%
+system.cpu.ipc                                   0.36387        0.418634    +15.1%
+system.cpu.lsq0.loadToUse::mean                  33.8829         29.2542    -13.7%
+system.mem_ctrl.readBursts                        262150          524639   +100.1%
+system.cpu.lsq0.issuedHermes                           0     2.09721e+06          
+system.mem_ctrl.hermesReqs                             0     2.09721e+06          
+system.mem_ctrl.hermesMerged                           0          262097          
+system.mem_ctrl.hermesUnused                           0          262097          
+system.mem_ctrl.hermesDropFull                         0               0          
+system.mem_ctrl.hermesDropInFlight                     0     1.57258e+06          
+system.mem_ctrl.hermesServicedByWrQ                    0             392          
+system.cpu.popet.predictions                           0               0          
+system.cpu.popet.predictedOffchip                      0               0          
+system.cpu.popet.truePos                               0               0          
+system.cpu.popet.falsePos                              0               0          
+system.cpu.popet.falseNeg                              0               0          
+system.cpu.popet.trueNeg                               0               0          
+system.cpu.popet.accuracy                              0               0          
+system.cpu.popet.coverage                              0               0          
+
+PASS baseline run finished
+PASS Hermes run finished
+PASS same program output
+PASS same instruction count
+PASS baseline sends no Hermes requests
+PASS loads issue Hermes requests
+PASS regular reads merge with Hermes
+stat                                                 off              on    change
+simInsts                                     3.06712e+07     3.06712e+07     +0.0%
+system.cpu.numCycles                         7.14345e+07     5.95247e+07    -16.7%
+system.cpu.ipc                                  0.377985        0.453613    +20.0%
+system.cpu.lsq0.loadToUse::mean                  32.5616         26.8827    -17.4%
+system.mem_ctrl.readBursts                        262150          262204     +0.0%
+system.cpu.lsq0.issuedHermes                           0          262134          
+system.mem_ctrl.hermesReqs                             0          262134          
+system.mem_ctrl.hermesMerged                           0          262080          
+system.mem_ctrl.hermesUnused                           0               0          
+system.mem_ctrl.hermesDropFull                         0               0          
+system.mem_ctrl.hermesDropInFlight                     0               0          
+system.mem_ctrl.hermesServicedByWrQ                    0              54          
+system.cpu.popet.predictions                           0     2.09721e+06          
+system.cpu.popet.predictedOffchip                      0          262134          
+system.cpu.popet.truePos                               0          262134          
+system.cpu.popet.falsePos                              0               0          
+system.cpu.popet.falseNeg                              0               8          
+system.cpu.popet.trueNeg                               0     1.83504e+06          
+system.cpu.popet.accuracy                              0               1          
+system.cpu.popet.coverage                              0        0.999969          
+
+PASS baseline run finished
+PASS Hermes run finished
+PASS same program output
+PASS same instruction count
+PASS baseline sends no Hermes requests
+PASS loads issue Hermes requests
+PASS regular reads merge with Hermes
+=== program output
+pointer_chase_buf/program.out:0000068181000000
+pointer_chase_final_buf/program.out:0000068181000000
+pointer_chase_final_off/program.out:0000068181000000
+pointer_chase_off/program.out:0000068181000000
+scan_test_buf/program.out:sum e5f5aae6fdb0ea5d
+scan_test_buf/program.out:errors 0000000000000000
+scan_test_final_buf/program.out:sum e5f5aae6fdb0ea5d
+scan_test_final_buf/program.out:errors 0000000000000000
+scan_test_final_off/program.out:sum e5f5aae6fdb0ea5d
+scan_test_final_off/program.out:errors 0000000000000000
+scan_test_off/program.out:sum e5f5aae6fdb0ea5d
+scan_test_off/program.out:errors 0000000000000000
+squash_test_buf/program.out:sum 8c6f83192814838b
+squash_test_buf/program.out:errors 0000000000000000
+squash_test_final_buf/program.out:sum 8c6f83192814838b
+squash_test_final_buf/program.out:errors 0000000000000000
+squash_test_final_off/program.out:sum 8c6f83192814838b
+squash_test_final_off/program.out:errors 0000000000000000
+squash_test_off/program.out:sum 8c6f83192814838b
+squash_test_off/program.out:errors 0000000000000000
+store_test_buf/program.out:sum e86e2975585b2a77
+store_test_buf/program.out:errors 0000000000000000
+store_test_final_buf/program.out:sum e86e2975585b2a77
+store_test_final_buf/program.out:errors 0000000000000000
+store_test_final_off/program.out:sum e86e2975585b2a77
+store_test_final_off/program.out:errors 0000000000000000
+store_test_off/program.out:sum e86e2975585b2a77
+store_test_off/program.out:errors 0000000000000000
+=== Hermes outcomes add up
+mcf_O_buf: MISSING -1, hermesReqs 995040; hermesMerged 923121, hermesUnused 66917, hermesDropFull 0, hermesDropInFlight 3180, hermesDropThrottle 0, hermesServicedByWrQ 88, hermesCancelled 0, hermesDropBuffered 1735, servicedByHermesBuf 11836
+pointer_chase_buf: OK, hermesReqs 524240; hermesMerged 524111, hermesUnused 3, hermesDropFull 0, hermesDropInFlight 17, hermesDropThrottle 0, hermesServicedByWrQ 108, hermesCancelled 0, hermesDropBuffered 1, servicedByHermesBuf 0
+pointer_chase_final_buf: OK, hermesReqs 524281; hermesMerged 524181, hermesUnused 0, hermesDropFull 0, hermesDropInFlight 0, hermesDropThrottle 0, hermesServicedByWrQ 100, hermesCancelled 0, hermesDropBuffered 0, servicedByHermesBuf 0
+scan_test_buf: OK, hermesReqs 2097210; hermesMerged 262097, hermesUnused 262097, hermesDropFull 0, hermesDropInFlight 1572577, hermesDropThrottle 0, hermesServicedByWrQ 392, hermesCancelled 0, hermesDropBuffered 47, servicedByHermesBuf 0
+scan_test_final_buf: OK, hermesReqs 262134; hermesMerged 262080, hermesUnused 0, hermesDropFull 0, hermesDropInFlight 0, hermesDropThrottle 0, hermesServicedByWrQ 54, hermesCancelled 0, hermesDropBuffered 0, servicedByHermesBuf 0
+squash_test_buf: OK, hermesReqs 656295; hermesMerged 292528, hermesUnused 146522, hermesDropFull 0, hermesDropInFlight 5328, hermesDropThrottle 0, hermesServicedByWrQ 99, hermesCancelled 0, hermesDropBuffered 211818, servicedByHermesBuf 464
+squash_test_final_buf: OK, hermesReqs 326982; hermesMerged 265914, hermesUnused 59950, hermesDropFull 0, hermesDropInFlight 1, hermesDropThrottle 0, hermesServicedByWrQ 74, hermesCancelled 0, hermesDropBuffered 1043, servicedByHermesBuf 0
+store_test_buf: MISSING 1, hermesReqs 522317; hermesMerged 159394, hermesUnused 223990, hermesDropFull 0, hermesDropInFlight 131107, hermesDropThrottle 0, hermesServicedByWrQ 56, hermesCancelled 0, hermesDropBuffered 7769, servicedByHermesBuf 0
+store_test_final_buf: MISSING 1, hermesReqs 162274; hermesMerged 143278, hermesUnused 18702, hermesDropFull 0, hermesDropInFlight 1, hermesDropThrottle 0, hermesServicedByWrQ 20, hermesCancelled 0, hermesDropBuffered 272, servicedByHermesBuf 174
+mcf_O: MISSING 1, hermesReqs 995070; hermesMerged 921950, hermesUnused 69794, hermesDropFull 0, hermesDropInFlight 3235, hermesDropThrottle 0, hermesServicedByWrQ 90, hermesCancelled 0, hermesDropBuffered 0, servicedByHermesBuf 0
+=== mcf, final setting
+run                        IPC    gain  LLC ns   DRAM rd   merged   unused  buf hit buf drop
+mcf_base_final          0.6201   +0.00   101.1   1238451        0        0        0        0
+mcf_O_popet_final       0.6267   +1.07    95.6   1308256   921950    69794        0        0
+mcf_O                   0.6267   +1.07    95.6   1308256   921950    69794        0        0
+mcf_O_buf               0.6301   +1.62    94.4   1293525   923121    66917    11836     1735
+all: 1998s

@@ -1,0 +1,6 @@
+lbm_O_popet_buf exit=0 1360s
+bwaves_O_popet_buf exit=0 1431s
+roms_O_popet_buf exit=0 1957s
+bfs_O_popet_buf exit=0 2421s
+cc_O_popet_buf exit=0 2490s
+pr_O_popet_buf exit=0 2968s
